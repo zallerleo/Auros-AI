@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-AUROS — Savings Dashboard Generator
+MANIFEST — Savings Dashboard Generator
 
 Combines output from all three analysis tools (Install Analyzer, Consumables
 Calculator, Load Planner) into a single executive-level HTML report.
@@ -470,10 +470,10 @@ def generate_html(d: Dict[str, Any]) -> str:
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AUROS — Install Cost Intelligence Report | {d['company']}</title>
+<title>MANIFEST — Install Cost Intelligence Report | {d['company']}</title>
 <style>
 /* ═══════════════════════════════════════════════════════════════════
-   AUROS EXECUTIVE DASHBOARD — CORE STYLES
+   MANIFEST EXECUTIVE DASHBOARD — CORE STYLES
    ═══════════════════════════════════════════════════════════════════ */
 :root {{
     --bg:        #0a0a12;
@@ -1221,7 +1221,7 @@ body {{
     <div class="header">
         <div class="logo-line">
             <div class="logo-mark">A</div>
-            <div class="logo-text">AUROS</div>
+            <div class="logo-text">MANIFEST</div>
         </div>
         <div class="report-title">Install Cost Intelligence Report</div>
         <div class="meta-row">
@@ -1364,7 +1364,7 @@ body {{
 
     <!-- ═══ FOOTER ═══ -->
     <div class="footer">
-        <div class="footer-brand">Prepared by AUROS</div>
+        <div class="footer-brand">Prepared by MANIFEST</div>
         <div class="footer-note">
             This analysis is based on {data_source_note}.<br>
             Savings projections represent achievable targets based on industry benchmarks for optimized operations.<br>
@@ -1384,12 +1384,12 @@ body {{
 # ═══════════════════════════════════════════════════════════════════════════
 
 def save_report(html: str, company: str) -> str:
-    """Save HTML to portfolio directory and return the path."""
+    """Save HTML to the output/ directory and return the path."""
     safe_company = re.sub(r'[^a-zA-Z0-9_-]', '_', company.lower().strip())
     date_str = datetime.now().strftime("%Y%m%d")
     filename = f"savings_report_{safe_company}_{date_str}.html"
 
-    out_dir = PROJECT_ROOT / "portfolio"
+    out_dir = PROJECT_ROOT / "output"
     out_dir.mkdir(parents=True, exist_ok=True)
     out_path = out_dir / filename
 
@@ -1405,7 +1405,7 @@ def save_report(html: str, company: str) -> str:
 
 def main():
     parser = argparse.ArgumentParser(
-        description="AUROS — Combined Savings Dashboard Generator",
+        description="MANIFEST — Combined Savings Dashboard Generator",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
 Examples:
@@ -1438,12 +1438,12 @@ Examples:
     parser.add_argument("--cost-per-truck", type=float, default=2500.0, help="Cost per truck")
 
     # Output
-    parser.add_argument("--output", "-o", type=str, help="Output file path (default: portfolio/)")
+    parser.add_argument("--output", "-o", type=str, help="Output file path (default: output/)")
 
     args = parser.parse_args()
 
     print("\n" + "=" * 60)
-    print("  AUROS — Savings Dashboard Generator")
+    print("  MANIFEST — Savings Dashboard Generator")
     print("=" * 60)
 
     # Collect data

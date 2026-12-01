@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-AUROS AI — Truck Load Planner
+MANIFEST — Truck Load Planner
 
 Optimizes truck load planning for live entertainment production companies
 that pack 20-40+ trucks per move. Uses first-fit-decreasing bin packing
@@ -593,7 +593,7 @@ def generate_html_report(result: dict) -> str:
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AUROS AI — Truck Load Plan</title>
+<title>MANIFEST — Truck Load Plan</title>
 <style>
     * {{ margin: 0; padding: 0; box-sizing: border-box; }}
     body {{
@@ -695,7 +695,7 @@ def generate_html_report(result: dict) -> str:
 </head>
 <body>
 <div class="container">
-    <h1><span>AUROS</span> AI — Truck Load Plan</h1>
+    <h1><span>MANIFEST</span> — Truck Load Plan</h1>
     <p class="subtitle">Generated {datetime.now().strftime('%B %d, %Y at %I:%M %p')} &bull; {s['truck_type']}</p>
 
     <h2>Inventory Summary</h2>
@@ -766,7 +766,7 @@ def generate_html_report(result: dict) -> str:
     </table>
 
     <div class="footer">
-        AUROS AI &mdash; Truck Load Planner &bull; First-Fit Decreasing Bin Packing &bull; Results are estimates; actual packing depends on item geometry and stacking.
+        MANIFEST &mdash; Truck Load Planner &bull; First-Fit Decreasing Bin Packing &bull; Results are estimates; actual packing depends on item geometry and stacking.
     </div>
 </div>
 </body>
@@ -780,7 +780,7 @@ def generate_html_report(result: dict) -> str:
 
 def main():
     parser = argparse.ArgumentParser(
-        description="AUROS AI — Truck Load Planner for live entertainment production",
+        description="MANIFEST — Truck Load Planner for live entertainment production",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
 Examples:
@@ -801,7 +801,7 @@ Examples:
                         help="Current number of trucks being used (for comparison)")
     parser.add_argument("--cost-per-truck", type=float, default=2500.0,
                         help="Cost per truck per move in USD (default: 2500)")
-    parser.add_argument("--output-dir", type=str, default=None, help="Output directory (default: same as inventory or cwd)")
+    parser.add_argument("--output-dir", type=str, default=None, help="Output directory (default: same as inventory, or output/)")
     parser.add_argument("--json-only", action="store_true", help="Output JSON only, no HTML report")
 
     args = parser.parse_args()
@@ -843,7 +843,7 @@ Examples:
     elif args.inventory:
         out_dir = os.path.dirname(os.path.abspath(args.inventory))
     else:
-        out_dir = os.path.dirname(os.path.abspath(__file__))
+        out_dir = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "output")
 
     os.makedirs(out_dir, exist_ok=True)
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
@@ -852,21 +852,21 @@ Examples:
     json_path = os.path.join(out_dir, f"load_plan_{timestamp}.json")
     with open(json_path, "w") as f:
         json.dump(result, f, indent=2)
-    print(f"[AUROS] JSON report: {json_path}")
+    print(f"[MANIFEST] JSON report: {json_path}")
 
     # Write HTML
     if not args.json_only:
         html_path = os.path.join(out_dir, f"load_plan_{timestamp}.html")
         with open(html_path, "w") as f:
             f.write(generate_html_report(result))
-        print(f"[AUROS] HTML report: {html_path}")
+        print(f"[MANIFEST] HTML report: {html_path}")
 
     # Print summary to terminal
     a = result["analysis"]
     fin = result["financials"]
     print()
     print("=" * 60)
-    print("  AUROS AI — TRUCK LOAD PLANNER RESULTS")
+    print("  MANIFEST — TRUCK LOAD PLANNER RESULTS")
     print("=" * 60)
     print(f"  Total items:          {result['summary']['total_items']:,}")
     print(f"  Total volume:         {result['summary']['total_volume_cuft']:,.1f} cu ft")

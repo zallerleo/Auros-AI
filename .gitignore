@@ -25,3 +25,13 @@ Thumbs.db
 # IDE
 .vscode/
 .idea/
+
+# SQLite working files
+*.db-wal
+*.db-shm
+
+# Generated output (reports, load plans, logs)
+output/
+logs/
+tools/load_plan_*.html
+tools/load_plan_*.json

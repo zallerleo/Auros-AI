@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-AUROS AI — Consumables Calculator for Live Entertainment Production
+MANIFEST — Consumables Calculator for Live Entertainment Production
 
 Calculates material order quantities for venue installations based on
 venue parameters, compares against historical orders, and generates
@@ -606,7 +606,7 @@ def run_demo() -> Dict:
 # ---------------------------------------------------------------------------
 
 def generate_html_report(data: Dict) -> str:
-    """Generate a clean HTML report with the AUROS dark theme."""
+    """Generate a clean HTML report with the MANIFEST dark theme."""
     bg = "#08080c"
     gold = "#c9a84c"
     cream = "#f0ece4"
@@ -706,7 +706,7 @@ def generate_html_report(data: Dict) -> str:
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AUROS AI — Consumables Order Report</title>
+    <title>MANIFEST — Consumables Order Report</title>
     <style>
         * {{ margin: 0; padding: 0; box-sizing: border-box; }}
         body {{
@@ -870,7 +870,7 @@ def generate_html_report(data: Dict) -> str:
 </head>
 <body>
     <div class="header">
-        <h1>AUROS AI &mdash; Consumables Order Report</h1>
+        <h1>MANIFEST &mdash; Consumables Order Report</h1>
         <div class="timestamp">Generated {data.get('generated_at', datetime.now().isoformat())}</div>
     </div>
 
@@ -930,7 +930,7 @@ def generate_html_report(data: Dict) -> str:
     {hist_section}
 
     <div class="footer">
-        AUROS AI Consumables Calculator &bull; Formulas calibrated for live entertainment production &bull; Buffer recommendations based on industry benchmarks
+        MANIFEST Consumables Calculator &bull; Formulas calibrated for live entertainment production &bull; Buffer recommendations based on industry benchmarks
     </div>
 </body>
 </html>"""
@@ -943,7 +943,7 @@ def generate_html_report(data: Dict) -> str:
 
 def main():
     parser = argparse.ArgumentParser(
-        description="AUROS AI — Consumables Calculator for Live Entertainment Production",
+        description="MANIFEST — Consumables Calculator for Live Entertainment Production",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""Examples:
   python consumables_calculator.py --demo
@@ -976,7 +976,7 @@ def main():
     # --- Demo mode ---
     if args.demo:
         print("=" * 60)
-        print("  AUROS AI — Consumables Calculator")
+        print("  MANIFEST — Consumables Calculator")
         print("  DEMO MODE: 40,000 sq ft exhibition venue")
         print("=" * 60)
         print()
@@ -1042,7 +1042,7 @@ def main():
     }
 
     print("=" * 60)
-    print("  AUROS AI — Consumables Calculator")
+    print("  MANIFEST — Consumables Calculator")
     print(f"  {args.sqft:,} sq ft | {args.zones} zones | {args.exhibits} exhibits")
     print(f"  {args.venue_type.replace('_', ' ').title()} | {args.complexity.title()} | {args.condition.replace('_', ' ').title()}")
     print("=" * 60)
