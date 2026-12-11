@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Titanic Exhibition prototype</title>
+<meta name="claude:search" content="Visual prototype for the Titanic: The Exhibition marketing site. A dark cinematic one-page experience: countdown, scroll scenes that reveal the ship's scale and descend into the deep, a find-your-passenger teaser, city ticket pages for six US cities, and a boarding-pass ticket sheet. Placeholder [DATA] marks where real dates, prices and photos go.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* layout idea: one continuous vertical voyage — gilded surface to abyss — city pages as hash views */
+  --ivory:#F2EBDD;
+  --gold:#C9A96A;
+  --gold-bright:#E3C98F;
+  --navy:#0B1622;
+  --navy-deep:#071019;
+  --abyss:#04070C;
+  --brass-dim:#8A7347;
+  --teal-haze:#1B3A42;
+  --line:rgba(201,169,106,.28);
+  --font-display:"Cormorant Garamond",Georgia,serif;
+  --font-ui:"Archivo",system-ui,sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,monospace;
+  color-scheme:dark;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{background:var(--navy)}
+body{
+  font-family:var(--font-ui);
+  color:var(--ivory);
+  line-height:1.6;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--gold);color:var(--navy-deep)}
+
+h1,h2,h3{font-family:var(--font-display);font-weight:600;line-height:1.08;text-wrap:balance}
+.eyebrow{
+  font-family:var(--font-mono);font-size:.68rem;letter-spacing:.32em;
+  text-transform:uppercase;color:var(--gold);margin-bottom:1.1rem;
+}
+.eyebrow::before{content:"";display:inline-block;width:2.2rem;height:1px;background:var(--gold);vertical-align:middle;margin-right:.8rem;opacity:.6}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(18px,5vw,48px)}
+section{position:relative}
+a{color:var(--gold-bright)}
+img,svg{max-width:100%}
+button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold-bright);outline-offset:3px;border-radius:2px}
+.data-tag{
+  font-family:var(--font-mono);font-size:.62rem;letter-spacing:.08em;
+  color:var(--navy-deep);background:var(--gold);border-radius:3px;
+  padding:.1em .45em;vertical-align:middle;white-space:nowrap;
+}
+.data-inline{font-family:var(--font-mono);color:var(--gold-bright);font-size:.9em;letter-spacing:.02em}
+
+/* ---------- header ---------- */
+header.site{
+  position:fixed;inset:0 0 auto 0;z-index:60;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px clamp(16px,4vw,40px);
+  transition:background .4s,backdrop-filter .4s,border-color .4s;
+  border-bottom:1px solid transparent;
+}
+header.site.scrolled{background:rgba(7,16,25,.82);backdrop-filter:blur(14px);border-color:rgba(201,169,106,.14)}
+.brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;color:var(--ivory)}
+.brand-star{width:26px;height:26px;flex:none}
+.brand-name{font-family:var(--font-display);font-size:1.05rem;letter-spacing:.14em;text-transform:uppercase}
+.brand-name b{font-weight:700;color:var(--gold-bright)}
+.head-right{display:flex;align-items:center;gap:.9rem}
+.city-pill{
+  display:flex;align-items:center;gap:.45rem;
+  font-family:var(--font-mono);font-size:.72rem;letter-spacing:.06em;
+  color:var(--ivory);background:rgba(201,169,106,.1);
+  border:1px solid var(--line);border-radius:99px;padding:.5em 1em;
+}
+.city-pill .dot{width:6px;height:6px;border-radius:50%;background:var(--gold-bright);box-shadow:0 0 8px var(--gold-bright)}
+.city-pill u{text-decoration:none;border-bottom:1px dotted var(--gold);color:var(--gold-bright)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.6rem;
+  font-family:var(--font-ui);font-weight:600;font-size:.86rem;letter-spacing:.1em;text-transform:uppercase;
+  background:linear-gradient(140deg,var(--gold-bright),var(--gold) 55%,var(--brass-dim));
+  color:var(--navy-deep);border:none;border-radius:3px;
+  padding:1em 1.9em;text-decoration:none;
+  box-shadow:0 6px 24px rgba(201,169,106,.25), inset 0 1px 0 rgba(255,255,255,.4);
+  transition:transform .18s,box-shadow .18s;
+}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(201,169,106,.4), inset 0 1px 0 rgba(255,255,255,.5)}
+.btn.small{padding:.7em 1.3em;font-size:.72rem}
+.btn.ghost{background:transparent;color:var(--gold-bright);border:1px solid var(--line);box-shadow:none}
+.btn.ghost:hover{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
+
+/* ---------- hero ---------- */
+#hero{
+  min-height:92svh;display:flex;flex-direction:column;justify-content:center;
+  text-align:center;padding:120px 0 40px;overflow:hidden;
+  background:
+    radial-gradient(1200px 500px at 50% -10%, rgba(201,169,106,.13), transparent 60%),
+    radial-gradient(900px 600px at 50% 115%, rgba(27,58,66,.5), transparent 65%),
+    var(--navy);
+}
+#stars{position:absolute;inset:0;pointer-events:none;opacity:.9}
+.hero-rule{display:flex;align-items:center;justify-content:center;gap:1rem;color:var(--gold);font-family:var(--font-mono);font-size:.66rem;letter-spacing:.4em;text-transform:uppercase}
+.hero-rule::before,.hero-rule::after{content:"";width:min(140px,18vw);height:1px;background:linear-gradient(90deg,transparent,var(--gold));opacity:.7}
+.hero-rule::after{background:linear-gradient(90deg,var(--gold),transparent)}
+#hero h1{
+  font-size:clamp(2.6rem,7.2vw,5.6rem);margin:1.4rem auto 1.6rem;max-width:15ch;
+  background:linear-gradient(180deg,#FBF4E4 20%,var(--gold-bright) 75%,var(--brass-dim));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero-sub{max-width:52ch;margin:0 auto 2.2rem;color:rgba(242,235,221,.78);font-size:clamp(.95rem,1.4vw,1.08rem)}
+.hero-ctas{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-bottom:3rem}
+.countdown{display:flex;justify-content:center;gap:clamp(.8rem,3vw,2rem);font-family:var(--font-mono)}
+.cd-cell{min-width:64px}
+.cd-num{font-size:clamp(1.7rem,4.5vw,2.6rem);font-weight:500;color:var(--ivory);font-variant-numeric:tabular-nums;line-height:1}
+.cd-lab{font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-top:.5rem}
+.cd-caption{font-family:var(--font-mono);font-size:.64rem;color:rgba(242,235,221,.5);margin-top:1.1rem;letter-spacing:.08em}
+.hero-ship{margin:3.5rem auto 0;width:min(820px,92%);opacity:.85}
+.scroll-hint{
+  position:absolute;left:50%;bottom:18px;transform:translateX(-50%);
+  font-family:var(--font-mono);font-size:.6rem;letter-spacing:.34em;text-transform:uppercase;color:rgba(242,235,221,.45);
+}
+.scroll-hint::after{content:"";display:block;width:1px;height:34px;margin:10px auto 0;background:linear-gradient(var(--gold),transparent)}
+
+/* ---------- highlights ---------- */
+#highlights{padding:clamp(4rem,9vw,7.5rem) 0;background:linear-gradient(var(--navy),#0C1824)}
+.hl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.hl-card{background:#0C1824;padding:clamp(1.6rem,3.4vw,3rem);position:relative}
+.hl-num{font-family:var(--font-display);font-size:clamp(2.4rem,5vw,3.8rem);color:var(--gold-bright);line-height:1;font-variant-numeric:tabular-nums}
+.hl-num sup{font-size:.45em;top:-.8em}
+.hl-title{font-family:var(--font-ui);font-weight:600;letter-spacing:.18em;text-transform:uppercase;font-size:.78rem;margin:.9rem 0 .6rem;color:var(--ivory)}
+.hl-card p{font-size:.86rem;color:rgba(242,235,221,.62)}
+.quote{
+  margin:clamp(3.5rem,8vw,6rem) auto 0;max-width:46ch;text-align:center;
+  font-family:var(--font-display);font-style:italic;font-weight:400;
+  font-size:clamp(1.25rem,2.6vw,1.8rem);color:rgba(242,235,221,.88);
+}
+.quote::before{content:"";display:block;width:52px;height:1px;background:var(--gold);margin:0 auto 1.6rem}
+
+/* ---------- scale scene ---------- */
+#scale{background:#0C1824;overflow:hidden}
+.scale-pin{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:5rem 0 3rem}
+.scale-stage{position:relative;width:100%;height:min(46svh,420px);margin-top:2rem}
+.scale-floor{position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,var(--line) 15%,var(--line) 85%,transparent)}
+.comp{position:absolute;bottom:1px;display:flex;flex-direction:column;align-items:center;gap:.5rem;transform-origin:bottom center}
+.comp svg{display:block;fill:rgba(242,235,221,.55)}
+.comp .c-lab{font-family:var(--font-mono);font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(242,235,221,.5);white-space:nowrap}
+#ship-scale{position:absolute;bottom:1px;left:50%;transform:translateX(-50%) scale(.1);transform-origin:bottom center;width:min(1100px,96vw)}
+#ship-scale svg{display:block;width:100%}
+.measure{
+  position:absolute;left:50%;transform:translateX(-50%);bottom:-2.6rem;width:min(1100px,96vw);
+  font-family:var(--font-mono);font-size:.66rem;letter-spacing:.22em;color:var(--gold-bright);
+  display:flex;align-items:center;gap:1rem;opacity:0;
+}
+.measure::before,.measure::after{content:"";flex:1;height:1px;background:var(--gold);position:relative}
+.scale-fact{margin-top:5rem;font-family:var(--font-mono);font-size:.7rem;color:rgba(242,235,221,.55);letter-spacing:.1em;text-align:center}
+
+/* ---------- descent ---------- */
+#descent{height:420svh}
+.descent-pin{position:relative;height:100svh;overflow:hidden;display:flex;align-items:center;justify-content:center}
+#descent-bg{position:absolute;inset:0;background:var(--navy)}
+#descent-depth{
+  position:absolute;top:50%;left:clamp(10px,3vw,40px);transform:translateY(-50%);
+  font-family:var(--font-mono);font-size:.62rem;letter-spacing:.2em;color:rgba(242,235,221,.45);
+  display:flex;flex-direction:column;gap:.4rem;
+}
+#descent-depth b{color:var(--gold-bright);font-weight:500;font-size:1rem;font-variant-numeric:tabular-nums}
+#descent-clock{
+  position:absolute;top:84px;left:50%;transform:translateX(-50%);
+  font-family:var(--font-mono);text-align:center;
+}
+#descent-clock .t{font-size:clamp(1.6rem,4.5vw,2.4rem);letter-spacing:.14em;color:var(--ivory);font-variant-numeric:tabular-nums}
+#descent-clock .d{font-size:.6rem;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);margin-top:.5rem}
+.descent-copy{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:0 24px}
+.descent-line{grid-area:1/1;max-width:30ch;font-family:var(--font-display);font-size:clamp(1.5rem,3.6vw,2.6rem);font-weight:500;color:var(--ivory);opacity:0}
+.descent-line small{display:block;font-family:var(--font-mono);font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-top:1.2rem}
+.artifact{position:absolute;width:clamp(120px,16vw,190px);opacity:0}
+.artifact .ph{
+  aspect-ratio:3/4;border:1px solid var(--line);border-radius:2px;
+  background:linear-gradient(160deg,rgba(201,169,106,.1),rgba(27,58,66,.25));
+  display:grid;place-items:center;padding:1rem;text-align:center;
+  font-family:var(--font-mono);font-size:.56rem;letter-spacing:.14em;color:rgba(242,235,221,.55);text-transform:uppercase;
+}
+.artifact figcaption{font-family:var(--font-mono);font-size:.58rem;color:rgba(242,235,221,.45);margin-top:.5rem;letter-spacing:.1em}
+#memorial{
+  position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;opacity:0;padding:0 24px;
+}
+#memorial .m-num{font-family:var(--font-display);font-size:clamp(3rem,9vw,6rem);color:var(--ivory);line-height:1}
+#memorial .m-text{font-family:var(--font-mono);font-size:.64rem;letter-spacing:.4em;text-transform:uppercase;color:rgba(242,235,221,.6);margin-top:1.4rem;max-width:34ch;line-height:2.2}
+#memorial .m-flame{width:10px;height:10px;border-radius:50%;background:var(--gold-bright);box-shadow:0 0 24px 6px rgba(227,201,143,.5);margin-bottom:2.4rem}
+
+/* ---------- surface / passenger ---------- */
+#passenger{
+  padding:clamp(5rem,10vw,8.5rem) 0;
+  background:linear-gradient(var(--abyss),var(--navy-deep) 30%,var(--navy));
+  text-align:center;
+}
+#passenger h2{font-size:clamp(2rem,5vw,3.4rem);max-width:18ch;margin:0 auto 1.2rem}
+#passenger .lede{max-width:52ch;margin:0 auto 2.6rem;color:rgba(242,235,221,.72);font-size:.95rem}
+.pass-form{display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap}
+.pass-form input{
+  font-family:var(--font-mono);font-size:.85rem;color:var(--ivory);
+  background:rgba(242,235,221,.05);border:1px solid var(--line);border-radius:3px;
+  padding:.95em 1.2em;min-width:min(300px,80vw);
+}
+.pass-form input::placeholder{color:rgba(242,235,221,.35)}
+.pass-result{max-width:430px;margin:2.6rem auto 0;text-align:left;display:none}
+.pass-card{
+  border:1px solid var(--gold);border-radius:4px;background:linear-gradient(170deg,#102030,#0B1622);
+  padding:1.6rem 1.8rem;position:relative;overflow:hidden;
+}
+.pass-card::before{content:"WHITE STAR LINE · BOARDING RECORD";position:absolute;top:12px;right:-38px;transform:rotate(32deg);font-family:var(--font-mono);font-size:.5rem;letter-spacing:.2em;color:rgba(201,169,106,.35)}
+.pass-card h3{font-size:1.7rem;color:var(--gold-bright)}
+.pass-meta{display:grid;grid-template-columns:1fr 1fr;gap:.8rem 1.4rem;margin:1.2rem 0;font-family:var(--font-mono);font-size:.72rem}
+.pass-meta dt{color:rgba(242,235,221,.45);font-size:.56rem;letter-spacing:.24em;text-transform:uppercase;margin-bottom:.25rem}
+.pass-meta dd{color:var(--ivory)}
+.pass-card p{font-size:.84rem;color:rgba(242,235,221,.72)}
+.pass-note{font-family:var(--font-mono);font-size:.6rem;color:rgba(242,235,221,.4);margin-top:1.4rem;letter-spacing:.06em}
+
+/* ---------- trust ---------- */
+#trust{padding:clamp(3.5rem,7vw,5.5rem) 0;background:var(--navy);border-top:1px solid rgba(201,169,106,.1)}
+.trust-row{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(1.4rem,5vw,4rem);align-items:center;text-align:center}
+.trust-item{font-family:var(--font-mono);font-size:.68rem;letter-spacing:.12em;color:rgba(242,235,221,.6)}
+.trust-item b{display:block;font-family:var(--font-display);font-size:1.9rem;color:var(--ivory);letter-spacing:0;margin-bottom:.3rem}
+.stars-row{color:var(--gold-bright);letter-spacing:.2em;font-size:.9rem}
+
+/* ---------- cities ---------- */
+#cities{padding:clamp(4.5rem,9vw,7.5rem) 0 clamp(6rem,10vw,9rem);background:linear-gradient(var(--navy),var(--navy-deep))}
+.city-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:1.1rem;margin-top:2.6rem}
+.city-card{
+  position:relative;border:1px solid var(--line);border-radius:4px;padding:1.7rem 1.7rem 1.5rem;
+  background:linear-gradient(165deg,rgba(201,169,106,.06),rgba(7,16,25,.4));
+  display:flex;flex-direction:column;gap:.55rem;transition:border-color .25s,transform .25s;
+}
+.city-card:hover{border-color:var(--gold);transform:translateY(-3px)}
+.city-status{font-family:var(--font-mono);font-size:.56rem;letter-spacing:.26em;text-transform:uppercase}
+.city-status.open{color:#9FD8A8}.city-status.soon{color:var(--gold-bright)}.city-status.final{color:#E8A08A}
+.city-card h3{font-size:1.75rem}
+.city-venue{font-family:var(--font-mono);font-size:.68rem;color:rgba(242,235,221,.55);letter-spacing:.05em}
+.city-cta{display:flex;align-items:center;justify-content:space-between;margin-top:1rem;gap:1rem}
+.city-from{font-family:var(--font-mono);font-size:.68rem;color:rgba(242,235,221,.6)}
+
+/* ---------- city page view ---------- */
+#view-city{display:none}
+.cp-hero{
+  min-height:72svh;display:flex;flex-direction:column;justify-content:flex-end;
+  padding:140px 0 3.4rem;
+  background:radial-gradient(900px 440px at 70% 0%,rgba(201,169,106,.14),transparent 60%),linear-gradient(#0C1824,var(--navy));
+  border-bottom:1px solid rgba(201,169,106,.14);
+}
+.cp-hero h1{font-size:clamp(2.6rem,7vw,5rem)}
+.cp-meta{display:flex;flex-wrap:wrap;gap:1rem 2.2rem;margin:1.4rem 0 2rem;font-family:var(--font-mono);font-size:.74rem;color:rgba(242,235,221,.72)}
+.cp-meta span b{color:var(--gold-bright);font-weight:500}
+.cp-hero .countdown{justify-content:flex-start;margin-top:2.2rem}
+.cp-section{padding:clamp(3.2rem,6vw,5rem) 0;border-bottom:1px solid rgba(201,169,106,.1)}
+.cp-section h2{font-size:clamp(1.7rem,3.6vw,2.5rem);margin-bottom:1.6rem}
+.tickets-table{width:100%;border-collapse:collapse;font-size:.9rem}
+.tickets-table th{font-family:var(--font-mono);font-size:.6rem;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);text-align:left;padding:.9rem .4rem;border-bottom:1px solid var(--line)}
+.tickets-table td{padding:1.05rem .4rem;border-bottom:1px solid rgba(201,169,106,.12)}
+.tickets-table td:last-child,.tickets-table th:last-child{text-align:right}
+.tickets-table .price{font-family:var(--font-mono);color:var(--gold-bright)}
+.visit-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.1rem}
+.visit-card{border:1px solid var(--line);border-radius:4px;padding:1.4rem;background:rgba(201,169,106,.04)}
+.visit-card h3{font-family:var(--font-ui);font-size:.7rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:.7rem}
+.visit-card p{font-size:.84rem;color:rgba(242,235,221,.75)}
+details.faq{border-bottom:1px solid rgba(201,169,106,.14)}
+details.faq summary{
+  cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem;
+  padding:1.15rem .2rem;font-weight:500;font-size:.94rem;
+}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::after{content:"+";font-family:var(--font-display);font-size:1.5rem;color:var(--gold);transition:transform .25s}
+details.faq[open] summary::after{transform:rotate(45deg)}
+details.faq .faq-a{padding:0 .2rem 1.3rem;color:rgba(242,235,221,.68);font-size:.86rem;max-width:68ch}
+.back-link{
+  display:inline-flex;align-items:center;gap:.5rem;text-decoration:none;
+  font-family:var(--font-mono);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-bright);
+  margin-bottom:1.8rem;
+}
+
+/* ---------- footer ---------- */
+footer{padding:3.2rem 0 7.5rem;background:var(--navy-deep);border-top:1px solid rgba(201,169,106,.12)}
+.foot-grid{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2rem;align-items:flex-start}
+.foot-links{display:flex;gap:2.4rem;flex-wrap:wrap;font-family:var(--font-mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase}
+.foot-links a{color:rgba(242,235,221,.6);text-decoration:none}
+.foot-links a:hover{color:var(--gold-bright)}
+.foot-note{font-family:var(--font-mono);font-size:.6rem;color:rgba(242,235,221,.35);margin-top:2.4rem;letter-spacing:.08em}
+
+/* ---------- sticky CTA ---------- */
+#sticky-cta{
+  position:fixed;left:0;right:0;bottom:0;z-index:70;
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  padding:.8rem clamp(14px,4vw,40px) calc(.8rem + env(safe-area-inset-bottom));
+  background:rgba(7,16,25,.92);backdrop-filter:blur(16px);
+  border-top:1px solid rgba(201,169,106,.3);
+  transform:translateY(110%);transition:transform .4s cubic-bezier(.22,1,.36,1);
+}
+#sticky-cta.show{transform:translateY(0)}
+.sc-info{min-width:0}
+.sc-city{font-weight:600;font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sc-sub{font-family:var(--font-mono);font-size:.62rem;color:rgba(242,235,221,.55);letter-spacing:.06em}
+
+/* ---------- boarding pass sheet ---------- */
+#sheet-backdrop{
+  position:fixed;inset:0;z-index:90;background:rgba(4,7,12,.72);backdrop-filter:blur(6px);
+  display:none;align-items:flex-end;justify-content:center;
+}
+#sheet-backdrop.open{display:flex}
+@media(min-width:640px){#sheet-backdrop.open{align-items:center}}
+.bpass{
+  width:min(460px,100%);background:var(--ivory);color:#1E1A12;border-radius:10px 10px 0 0;
+  padding:1.9rem 1.9rem 2.2rem;position:relative;
+  transform:translateY(40px);opacity:0;
+}
+@media(min-width:640px){.bpass{border-radius:8px}}
+.bpass::after{
+  content:"";position:absolute;left:0;right:0;top:118px;height:0;
+  border-top:2px dashed rgba(30,26,18,.25);
+}
+.bp-head{display:flex;justify-content:space-between;align-items:flex-start;padding-bottom:1.6rem}
+.bp-line{font-family:var(--font-mono);font-size:.56rem;letter-spacing:.3em;text-transform:uppercase;color:#7A6A45}
+.bp-title{font-family:var(--font-display);font-size:1.7rem;font-weight:700;color:#1E1A12;line-height:1.05}
+.bp-close{background:none;border:none;font-size:1.5rem;color:#7A6A45;line-height:1}
+.bp-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem 1.4rem;margin:1.8rem 0 1.6rem}
+.bp-grid dt{font-family:var(--font-mono);font-size:.54rem;letter-spacing:.26em;text-transform:uppercase;color:#7A6A45;margin-bottom:.3rem}
+.bp-grid dd{font-weight:600;font-size:.95rem}
+.bp-barcode{display:flex;gap:2px;height:38px;margin:1.4rem 0;align-items:stretch}
+.bp-barcode i{background:#1E1A12;width:2px}
+.bp-barcode i:nth-child(3n){width:4px}.bp-barcode i:nth-child(5n){width:1px}.bp-barcode i:nth-child(7n){width:5px;background:#3A3220}
+.bpass .btn{width:100%;margin-top:.4rem}
+.bp-note{font-family:var(--font-mono);font-size:.58rem;color:#7A6A45;text-align:center;margin-top:1rem;letter-spacing:.08em}
+
+/* ---------- responsive ---------- */
+@media(max-width:860px){
+  .hl-grid{grid-template-columns:1fr}
+  .city-pill .pill-label{display:none}
+}
+@media(max-width:560px){
+  .head-right .btn{display:none}
+  .pass-meta,.bp-grid{grid-template-columns:1fr 1fr}
+}
+.descent-line{text-shadow:0 2px 24px rgba(4,7,12,.9),0 0 8px rgba(4,7,12,.8)}
+@media(max-width:700px){
+  #descent-depth{display:none}
+  .artifact{width:92px}
+  .artifact .ph{font-size:.46rem;padding:.5rem}
+  .artifact figcaption{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+
+<header class="site" id="site-header">
+  <a class="brand" href="#top" data-nav="home">
+    <svg class="brand-star" viewBox="0 0 26 26" aria-hidden="true"><path d="M13 1l3 9h9l-7.2 5.4L20.5 25 13 19.3 5.5 25l2.7-9.6L1 10h9z" fill="#C9A96A"/></svg>
+    <span class="brand-name">Titanic <b>The Exhibition</b></span>
+  </a>
+  <div class="head-right">
+    <button class="city-pill" id="city-pill" type="button" aria-label="Change your city">
+      <span class="dot" aria-hidden="true"></span>
+      <span class="pill-label">Showing:&nbsp;</span><strong id="pill-city">Dallas</strong>&nbsp;·&nbsp;<u>change</u>
+    </button>
+    <button class="btn small js-tickets" type="button">Get Tickets</button>
+  </div>
+</header>
+
+<!-- ================= HOME VIEW ================= -->
+<main id="view-home">
+
+<section id="hero">
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <p class="hero-rule">Est. 1912 · The Legend Returns</p>
+    <h1>Embark on an awe‑inspiring journey into history</h1>
+    <p class="hero-sub">Immerse yourself in the stories of its passengers, see hundreds of artifacts, and discover the tale of the design, creation, launch, maiden voyage, and tragedy of the historic ship.</p>
+    <div class="hero-ctas">
+      <button class="btn js-tickets" type="button">Get <span id="hero-city">Dallas</span> Tickets</button>
+      <a class="btn ghost" href="#descent-anchor">Begin the Voyage ↓</a>
+    </div>
+    <div class="countdown" id="countdown" role="timer" aria-label="Countdown to opening">
+      <div class="cd-cell"><div class="cd-num" data-cd="d">00</div><div class="cd-lab">Days</div></div>
+      <div class="cd-cell"><div class="cd-num" data-cd="h">00</div><div class="cd-lab">Hours</div></div>
+      <div class="cd-cell"><div class="cd-num" data-cd="m">00</div><div class="cd-lab">Min</div></div>
+      <div class="cd-cell"><div class="cd-num" data-cd="s">00</div><div class="cd-lab">Sec</div></div>
+    </div>
+    <p class="cd-caption" id="cd-caption">Until opening in Dallas — <span class="data-tag">[DATA] sample date</span></p>
+    <div class="hero-ship" id="hero-ship">
+      <svg viewBox="0 0 900 180" aria-label="Silhouette of the RMS Titanic">
+        <g fill="#0A1420" stroke="#C9A96A" stroke-width="1" stroke-opacity=".55">
+          <path d="M20 150 L80 128 L840 128 L888 112 L870 150 Z"/>
+          <rect x="150" y="108" width="580" height="20" rx="2"/>
+          <rect x="190" y="90" width="500" height="18" rx="2"/>
+          <rect x="240" y="74" width="400" height="16" rx="2"/>
+        </g>
+        <g fill="#0A1420" stroke="#C9A96A" stroke-width="1" stroke-opacity=".7">
+          <rect x="285" y="34" width="26" height="40" rx="2"/><rect x="389" y="34" width="26" height="40" rx="2"/>
+          <rect x="493" y="34" width="26" height="40" rx="2"/><rect x="597" y="34" width="26" height="40" rx="2"/>
+        </g>
+        <g fill="#E3C98F" opacity=".85">
+          <circle cx="210" cy="118" r="1.6"/><circle cx="250" cy="118" r="1.6"/><circle cx="290" cy="118" r="1.6"/><circle cx="330" cy="118" r="1.6"/><circle cx="370" cy="118" r="1.6"/><circle cx="410" cy="118" r="1.6"/><circle cx="450" cy="118" r="1.6"/><circle cx="490" cy="118" r="1.6"/><circle cx="530" cy="118" r="1.6"/><circle cx="570" cy="118" r="1.6"/><circle cx="610" cy="118" r="1.6"/><circle cx="650" cy="118" r="1.6"/><circle cx="690" cy="118" r="1.6"/>
+          <circle cx="230" cy="99" r="1.4"/><circle cx="280" cy="99" r="1.4"/><circle cx="330" cy="99" r="1.4"/><circle cx="380" cy="99" r="1.4"/><circle cx="430" cy="99" r="1.4"/><circle cx="480" cy="99" r="1.4"/><circle cx="530" cy="99" r="1.4"/><circle cx="580" cy="99" r="1.4"/><circle cx="630" cy="99" r="1.4"/><circle cx="680" cy="99" r="1.4"/>
+        </g>
+        <path d="M0 152 Q 150 142 300 152 T 600 152 T 900 150 L900 180 L0 180 Z" fill="#071019"/>
+      </svg>
+    </div>
+  </div>
+  <p class="scroll-hint">Scroll to board</p>
+</section>
+
+<section id="highlights">
+  <div class="wrap">
+    <p class="eyebrow">Inside the exhibition</p>
+    <div class="hl-grid">
+      <div class="hl-card">
+        <div class="hl-num"><span data-count="300">0</span><sup>+</sup></div>
+        <div class="hl-title">Authentic Artifacts</div>
+        <p>Objects recovered and preserved — personal effects, ship fittings, documents — each one a life interrupted mid‑sentence.</p>
+      </div>
+      <div class="hl-card">
+        <div class="hl-num">VR</div>
+        <div class="hl-title">Virtual Reality</div>
+        <p>Walk the decks and descend to the wreck site 12,500 feet below the North Atlantic, in a fully immersive VR experience.</p>
+      </div>
+      <div class="hl-card">
+        <div class="hl-num">1:1</div>
+        <div class="hl-title">Life‑Size Recreations</div>
+        <p>Step into full‑scale recreations of the Grand Staircase, first‑class cabins and corridors, faithful down to the woodwork.</p>
+      </div>
+    </div>
+    <p class="quote">“Immerse yourself in the stories of its passengers, see hundreds of artifacts, and discover the tale of the design, creation, launch, maiden voyage, and tragedy of the historic ship.”</p>
+  </div>
+</section>
+
+<section id="scale">
+  <div class="scale-pin" id="scale-pin">
+    <div class="wrap" style="text-align:center">
+      <p class="eyebrow" style="justify-content:center;display:flex;align-items:center">The scale of the dream</p>
+      <h2 style="font-size:clamp(1.9rem,4.5vw,3.2rem);max-width:22ch;margin:0 auto">The largest moving object ever built by human hands</h2>
+    </div>
+    <div class="scale-stage">
+      <div class="comp" id="comp-person" style="left:12%">
+        <svg width="8" height="34" viewBox="0 0 8 34"><circle cx="4" cy="4" r="3.4"/><rect x="2.4" y="9" width="3.2" height="25" rx="1.6"/></svg>
+        <span class="c-lab">A person · 6 ft</span>
+      </div>
+      <div class="comp" id="comp-bus" style="left:32%">
+        <svg width="52" height="22" viewBox="0 0 52 22"><rect x="0" y="0" width="52" height="17" rx="3"/><circle cx="11" cy="19" r="3"/><circle cx="41" cy="19" r="3"/></svg>
+        <span class="c-lab">City bus · 40 ft</span>
+      </div>
+      <div class="comp" id="comp-liberty" style="left:58%">
+        <svg width="34" height="150" viewBox="0 0 34 150"><rect x="13" y="30" width="8" height="120" rx="2"/><circle cx="17" cy="24" r="7"/><rect x="24" y="0" width="3" height="30" rx="1.5" transform="rotate(14 24 0)"/></svg>
+        <span class="c-lab">Statue of Liberty · 305 ft</span>
+      </div>
+      <div id="ship-scale" aria-label="Titanic drawn to scale, dwarfing the comparisons">
+        <svg viewBox="0 0 900 180">
+          <g fill="#0A1420" stroke="#C9A96A" stroke-width="1.2" stroke-opacity=".8">
+            <path d="M20 150 L80 128 L840 128 L888 112 L870 150 Z"/>
+            <rect x="150" y="108" width="580" height="20" rx="2"/>
+            <rect x="190" y="90" width="500" height="18" rx="2"/>
+            <rect x="240" y="74" width="400" height="16" rx="2"/>
+            <rect x="285" y="34" width="26" height="40" rx="2"/><rect x="389" y="34" width="26" height="40" rx="2"/>
+            <rect x="493" y="34" width="26" height="40" rx="2"/><rect x="597" y="34" width="26" height="40" rx="2"/>
+          </g>
+        </svg>
+      </div>
+      <div class="measure" id="measure"><span>882 FT 9 IN — BOW TO STERN</span></div>
+      <div class="scale-floor"></div>
+    </div>
+    <p class="scale-fact">46,328 gross tons · 9 decks · 2,208 souls aboard her maiden voyage</p>
+  </div>
+</section>
+
+<div id="descent-anchor"></div>
+<section id="descent" aria-label="The night of April 14, 1912 — a scroll through the descent">
+  <div class="descent-pin" id="descent-pin">
+    <div id="descent-bg"></div>
+    <div id="descent-clock"><div class="t" id="clock-t">11:40 <small style="font-size:.5em">PM</small></div><div class="d">April 14, 1912</div></div>
+    <div id="descent-depth"><span>DEPTH</span><b id="depth-n">0 ft</b></div>
+
+    <div class="descent-copy">
+      <p class="descent-line" data-step="0">She was called unsinkable.<br>The sea was calm. The stars were out.<small>22½ knots · North Atlantic</small></p>
+      <p class="descent-line" data-step="1">At 11:40 PM, the lookout rang the bell three times.<small>“Iceberg, right ahead.”</small></p>
+      <p class="descent-line" data-step="2">In the two hours and forty minutes that followed,<br>2,208 people made impossible choices.<small>Women and children first</small></p>
+      <p class="descent-line" data-step="3">What remains of that night<br>now rests 12,500 feet below —<br>and some of it is waiting for you.<small>The artifacts</small></p>
+    </div>
+
+    <figure class="artifact" style="left:8%;top:20%"><div class="ph">[PHOTO]<br>Pocket watch,<br>stopped</div><figcaption>Recovered artifact · [DATA]</figcaption></figure>
+    <figure class="artifact" style="right:7%;top:14%"><div class="ph">[PHOTO]<br>First‑class<br>dinner plate</div><figcaption>Recovered artifact · [DATA]</figcaption></figure>
+    <figure class="artifact" style="left:12%;top:48%"><div class="ph">[PHOTO]<br>Leather<br>valise</div><figcaption>Recovered artifact · [DATA]</figcaption></figure>
+    <figure class="artifact" style="right:10%;top:52%"><div class="ph">[PHOTO]<br>Ship's<br>whistle</div><figcaption>Recovered artifact · [DATA]</figcaption></figure>
+
+    <div id="memorial">
+      <div class="m-flame" aria-hidden="true"></div>
+      <div class="m-num">1,500</div>
+      <p class="m-text">lives were lost on the night of April 14–15, 1912. This exhibition is dedicated to their memory.</p>
+    </div>
+  </div>
+</section>
+
+<section id="passenger">
+  <div class="wrap">
+    <p class="eyebrow" style="display:flex;justify-content:center">Find your passenger</p>
+    <h2>Whose story will you carry aboard?</h2>
+    <p class="lede">At the exhibition, every visitor boards with the name of a real passenger. Enter your first name and meet the passenger whose journey you'll follow — you'll learn their fate at the end.</p>
+    <form class="pass-form" id="pass-form">
+      <input type="text" id="pass-name" placeholder="Your first name" aria-label="Your first name" autocomplete="given-name">
+      <button class="btn" type="submit">Board as a passenger</button>
+    </form>
+    <div class="pass-result" id="pass-result" aria-live="polite">
+      <div class="pass-card">
+        <p class="bp-line" style="margin-bottom:.5rem">You board as</p>
+        <h3 id="pr-name">—</h3>
+        <dl class="pass-meta">
+          <div><dt>Class</dt><dd id="pr-class">—</dd></div>
+          <div><dt>Age</dt><dd id="pr-age">—</dd></div>
+          <div><dt>Boarded at</dt><dd id="pr-port">—</dd></div>
+          <div><dt>Traveling</dt><dd id="pr-with">—</dd></div>
+        </dl>
+        <p id="pr-story">—</p>
+        <p class="pass-note">[SAMPLE] placeholder passenger — production version uses the exhibition's licensed passenger records.</p>
+      </div>
+      <div style="text-align:center;margin-top:1.6rem"><button class="btn js-tickets" type="button">Follow their story — Get Tickets</button></div>
+    </div>
+  </div>
+</section>
+
+<section id="trust">
+  <div class="wrap trust-row">
+    <div class="trust-item"><b><span class="stars-row">★★★★★</span></b><span class="data-tag">[DATA]</span> rating · <span class="data-tag">[DATA]</span> reviews</div>
+    <div class="trust-item"><b><span class="data-tag">[DATA]</span>M+</b>visitors worldwide</div>
+    <div class="trust-item"><b>“ ”</b>press quote · <span class="data-tag">[DATA]</span></div>
+    <div class="trust-item"><b>✓</b>mobile tickets · secure checkout</div>
+  </div>
+</section>
+
+<section id="cities">
+  <div class="wrap">
+    <p class="eyebrow">Now boarding in six cities</p>
+    <h2 style="font-size:clamp(2rem,5vw,3.4rem);max-width:16ch">Choose your port of departure</h2>
+    <div class="city-grid" id="city-grid"></div>
+  </div>
+</section>
+
+</main>
+
+<!-- ================= CITY VIEW ================= -->
+<main id="view-city">
+  <section class="cp-hero">
+    <div class="wrap">
+      <a class="back-link" href="#top" data-nav="home">← All cities</a>
+      <p class="eyebrow">Titanic: The Exhibition</p>
+      <h1 id="cp-name">Dallas</h1>
+      <div class="cp-meta">
+        <span>📍 <b id="cp-venue">[DATA] venue</b></span>
+        <span>🗓 <b id="cp-dates">[DATA] dates</b></span>
+        <span>🕙 <b id="cp-hours">[DATA] hours</b></span>
+        <span>🎟 From <b id="cp-from">$[DATA]</b></span>
+      </div>
+      <button class="btn js-tickets" type="button">Get Tickets — <span id="cp-cta-city">Dallas</span></button>
+      <div class="countdown" id="cp-countdown">
+        <div class="cd-cell"><div class="cd-num" data-cpcd="d">00</div><div class="cd-lab">Days</div></div>
+        <div class="cd-cell"><div class="cd-num" data-cpcd="h">00</div><div class="cd-lab">Hours</div></div>
+        <div class="cd-cell"><div class="cd-num" data-cpcd="m">00</div><div class="cd-lab">Min</div></div>
+        <div class="cd-cell"><div class="cd-num" data-cpcd="s">00</div><div class="cd-lab">Sec</div></div>
+      </div>
+      <p class="cd-caption" id="cp-cd-caption">Until closing — <span class="data-tag">[DATA] sample date</span></p>
+    </div>
+  </section>
+
+  <section class="cp-section">
+    <div class="wrap">
+      <h2>Tickets</h2>
+      <table class="tickets-table">
+        <thead><tr><th scope="col">Ticket</th><th scope="col">Includes</th><th scope="col">Price</th></tr></thead>
+        <tbody>
+          <tr><td>Adult</td><td>Full exhibition + passenger boarding pass</td><td class="price">$<span class="data-tag">[DATA]</span></td></tr>
+          <tr><td>Child (4–14)</td><td>Full exhibition + passenger boarding pass</td><td class="price">$<span class="data-tag">[DATA]</span></td></tr>
+          <tr><td>Senior / Student / Military</td><td>Full exhibition, valid ID</td><td class="price">$<span class="data-tag">[DATA]</span></td></tr>
+          <tr><td>VR Experience add‑on</td><td>Descent to the wreck site in virtual reality</td><td class="price">+$<span class="data-tag">[DATA]</span></td></tr>
+          <tr><td>Family bundle</td><td>2 adults + 2 children</td><td class="price">$<span class="data-tag">[DATA]</span></td></tr>
+        </tbody>
+      </table>
+      <div style="margin-top:1.8rem"><button class="btn js-tickets" type="button">Choose date &amp; time</button></div>
+    </div>
+  </section>
+
+  <section class="cp-section">
+    <div class="wrap">
+      <h2>Plan your visit</h2>
+      <div class="visit-grid">
+        <div class="visit-card"><h3>Getting there</h3><p id="cp-address">[DATA] street address<br>[DATA] transit directions</p></div>
+        <div class="visit-card"><h3>Parking</h3><p>[DATA] parking details — nearest garage, validation, pricing.</p></div>
+        <div class="visit-card"><h3>Visit length</h3><p>Most guests spend 60–90 minutes. VR adds about 15 minutes. Last entry one hour before closing.</p></div>
+        <div class="visit-card"><h3>Accessibility</h3><p>Fully wheelchair accessible. [DATA] details on sensory accommodations and companion tickets.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cp-section">
+    <div class="wrap">
+      <h2>Frequently asked</h2>
+      <details class="faq"><summary>Is the exhibition appropriate for children?</summary><div class="faq-a">[DATA] — recommended guidance from the exhibition team. The subject matter is presented respectfully; many families visit together.</div></details>
+      <details class="faq"><summary>Can I take photos?</summary><div class="faq-a">[DATA] photography policy per venue.</div></details>
+      <details class="faq"><summary>What if I'm late to my time slot?</summary><div class="faq-a">[DATA] ticketing provider's entry and rebooking policy.</div></details>
+      <details class="faq"><summary>Do you offer group or school rates?</summary><div class="faq-a">Yes — groups of 15+ and school visits have dedicated rates and guided options. [DATA] contact details for the group sales team.</div></details>
+    </div>
+  </section>
+
+  <section class="cp-section" style="border-bottom:none">
+    <div class="wrap" style="text-align:center">
+      <p class="eyebrow" style="display:flex;justify-content:center">Visiting from elsewhere?</p>
+      <div class="foot-links" style="justify-content:center" id="cp-other-cities"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <a class="brand" href="#top" data-nav="home">
+        <svg class="brand-star" viewBox="0 0 26 26" aria-hidden="true"><path d="M13 1l3 9h9l-7.2 5.4L20.5 25 13 19.3 5.5 25l2.7-9.6L1 10h9z" fill="#C9A96A"/></svg>
+        <span class="brand-name">Titanic <b>The Exhibition</b></span>
+      </a>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="#cities">Cities</a><a href="#passenger">Find your passenger</a>
+        <a href="#top">Groups &amp; Schools [DATA]</a><a href="#top">Gift Cards [DATA]</a><a href="#top">FAQ</a><a href="#top">Press</a>
+      </nav>
+    </div>
+    <p class="foot-note">Visual prototype — all dates, prices, venues, reviews and statistics shown as [DATA] are placeholders pending real content. In memory of the 1,500 lives lost, April 15, 1912. © Imagine Exhibitions.</p>
+  </div>
+</footer>
+
+<div id="sticky-cta" role="complementary" aria-label="Get tickets">
+  <div class="sc-info">
+    <div class="sc-city">Get Tickets · <span id="sc-city">Dallas</span></div>
+    <div class="sc-sub">From $<span class="data-tag">[DATA]</span> · free cancellation <span class="data-tag">[DATA]</span></div>
+  </div>
+  <button class="btn small js-tickets" type="button">Get Tickets</button>
+</div>
+
+<div id="sheet-backdrop" role="dialog" aria-modal="true" aria-label="Your boarding pass">
+  <div class="bpass" id="bpass">
+    <div class="bp-head">
+      <div>
+        <p class="bp-line">White Star Line · Boarding Pass</p>
+        <p class="bp-title">Titanic: The Exhibition</p>
+      </div>
+      <button class="bp-close" id="bp-close" aria-label="Close">×</button>
+    </div>
+    <dl class="bp-grid">
+      <div><dt>Port of call</dt><dd id="bp-city">Dallas</dd></div>
+      <div><dt>Venue</dt><dd>[DATA]</dd></div>
+      <div><dt>Date</dt><dd>Select at checkout</dd></div>
+      <div><dt>Class</dt><dd>General admission</dd></div>
+    </dl>
+    <div class="bp-barcode" aria-hidden="true" id="bp-barcode"></div>
+    <button class="btn" type="button" id="bp-continue">Continue to checkout →</button>
+    <p class="bp-note">Prototype — this hands off to the [DATA] ticketing provider, deep‑linked to this city.</p>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+/* ============ data (all [DATA] pending real content) ============ */
+const CITIES = [
+  {slug:"new-york", name:"New York", status:"open", statusLabel:"Now open · [DATA]", venue:"[DATA] venue, Manhattan", close:"2027-03-01T22:00:00"},
+  {slug:"miami", name:"Miami", status:"open", statusLabel:"Now open · [DATA]", venue:"[DATA] venue, Miami", close:"2027-02-15T22:00:00"},
+  {slug:"charlotte", name:"Charlotte", status:"soon", statusLabel:"Opening [DATA]", venue:"[DATA] venue, Charlotte", close:"2027-04-10T10:00:00"},
+  {slug:"salt-lake-city", name:"Salt Lake City", status:"soon", statusLabel:"Opening [DATA]", venue:"[DATA] venue, SLC", close:"2027-05-01T10:00:00"},
+  {slug:"dallas", name:"Dallas", status:"open", statusLabel:"Now open · [DATA]", venue:"[DATA] venue, Dallas", close:"2027-01-24T22:00:00"},
+  {slug:"chicago", name:"Chicago", status:"final", statusLabel:"Final weeks · closes [DATA]", venue:"[DATA] venue, Chicago", close:"2026-12-28T22:00:00"},
+];
+const SAMPLE_PASSENGERS = [
+  {name:"[SAMPLE] Edith M.", cls:"Second Class", age:"27", port:"Southampton", with_:"Her younger sister", story:"A schoolteacher traveling to start a new life in New York, with everything she owned in one trunk."},
+  {name:"[SAMPLE] Thomas A.", cls:"Third Class", age:"19", port:"Queenstown", with_:"Traveling alone", story:"An apprentice carpenter who had saved for two years to afford his ticket to America."},
+  {name:"[SAMPLE] Margaret & J.P.", cls:"First Class", age:"41", port:"Cherbourg", with_:"Her husband", story:"Returning from a season in Europe, booked into a stateroom on B Deck with its own promenade."},
+];
+let currentCity = CITIES.find(c=>c.slug==="dallas");
+
+/* ============ helpers ============ */
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ============ star field ============ */
+(function(){
+  const cv = $("#stars"); if(!cv) return;
+  const ctx = cv.getContext("2d");
+  let stars = [];
+  function size(){
+    cv.width = cv.offsetWidth * devicePixelRatio;
+    cv.height = cv.offsetHeight * devicePixelRatio;
+    stars = Array.from({length:140},()=>({
+      x:Math.random()*cv.width, y:Math.random()*cv.height*0.75,
+      r:(Math.random()*1.1+0.3)*devicePixelRatio, p:Math.random()*Math.PI*2, s:0.3+Math.random()*0.8
+    }));
+  }
+  size(); addEventListener("resize",size);
+  (function draw(t){
+    ctx.clearRect(0,0,cv.width,cv.height);
+    for(const st of stars){
+      const a = reduced ? .6 : .25 + .55*Math.abs(Math.sin(t/1600*st.s + st.p));
+      ctx.globalAlpha = a; ctx.fillStyle = "#F2EBDD";
+      ctx.beginPath(); ctx.arc(st.x,st.y,st.r,0,7); ctx.fill();
+    }
+    requestAnimationFrame(draw);
+  })(0);
+})();
+
+/* ============ countdown ============ */
+function runCountdown(target, nums){
+  function tick(){
+    let diff = Math.max(0, new Date(target) - Date.now());
+    const d = Math.floor(diff/864e5), h = Math.floor(diff/36e5)%24, m = Math.floor(diff/6e4)%60, s = Math.floor(diff/1e3)%60;
+    const v = {d,h,m,s};
+    for(const k in nums) nums[k].textContent = String(v[k]).padStart(2,"0");
+  }
+  tick(); return setInterval(tick,1000);
+}
+runCountdown(currentCity.close, {d:$('[data-cd="d"]'),h:$('[data-cd="h"]'),m:$('[data-cd="m"]'),s:$('[data-cd="s"]')});
+
+/* ============ header + sticky cta ============ */
+const header = $("#site-header"), sticky = $("#sticky-cta");
+addEventListener("scroll",()=>{
+  header.classList.toggle("scrolled", scrollY>40);
+  sticky.classList.toggle("show", scrollY>innerHeight*0.75 && !memorialVisible());
+},{passive:true});
+let memorialInView = false;
+function memorialVisible(){ return memorialInView; }
+
+/* ============ city grid + routing ============ */
+const grid = $("#city-grid");
+grid.innerHTML = CITIES.map(c=>`
+  <div class="city-card">
+    <span class="city-status ${c.status}">${c.statusLabel}</span>
+    <h3>${c.name}</h3>
+    <p class="city-venue">${c.venue}</p>
+    <div class="city-cta">
+      <span class="city-from">From $<span class="data-tag">[DATA]</span></span>
+      <a class="btn small ghost" href="#${c.slug}">Dates &amp; Tickets →</a>
+    </div>
+  </div>`).join("");
+
+const otherLinks = city => CITIES.filter(c=>c!==city).map(c=>`<a href="#${c.slug}">${c.name}</a>`).join("");
+let cpTimer = null;
+function showCity(city){
+  currentCity = city;
+  $("#view-home").style.display="none";
+  $("#view-city").style.display="block";
+  $("#cp-name").textContent = city.name;
+  $("#cp-cta-city").textContent = city.name;
+  $("#cp-venue").textContent = city.venue;
+  $("#cp-other-cities").innerHTML = otherLinks(city);
+  syncCityLabels();
+  clearInterval(cpTimer);
+  cpTimer = runCountdown(city.close, {d:$('[data-cpcd="d"]'),h:$('[data-cpcd="h"]'),m:$('[data-cpcd="m"]'),s:$('[data-cpcd="s"]')});
+  $("#cp-cd-caption").innerHTML = (city.status==="soon" ? "Until opening" : "Until closing") + ' in ' + city.name + ' — <span class="data-tag">[DATA] sample date</span>';
+  scrollTo(0,0);
+}
+function showHome(){
+  $("#view-city").style.display="none";
+  $("#view-home").style.display="block";
+  syncCityLabels();
+  if(window.ScrollTrigger) ScrollTrigger.refresh();
+}
+function syncCityLabels(){
+  ["#pill-city","#hero-city","#sc-city","#bp-city"].forEach(s=>{ const el=$(s); if(el) el.textContent=currentCity.name; });
+  $("#cd-caption").innerHTML = (currentCity.status==="soon"?"Until opening":"Until closing") + ' in ' + currentCity.name + ' — <span class="data-tag">[DATA] sample date</span>';
+}
+function route(){
+  const h = location.hash.replace("#","");
+  const city = CITIES.find(c=>c.slug===h);
+  if(city) showCity(city); else showHome();
+}
+addEventListener("hashchange",route);
+$$("[data-nav='home']").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();history.replaceState(null,"",location.pathname);showHome();scrollTo(0,0);}));
+$("#city-pill").addEventListener("click",()=>{ history.replaceState(null,"",location.pathname); showHome(); $("#cities").scrollIntoView({behavior: reduced?"auto":"smooth"}); });
+route();
+
+/* ============ boarding pass sheet ============ */
+const backdrop = $("#sheet-backdrop"), bpass = $("#bpass");
+$("#bp-barcode").innerHTML = "<i></i>".repeat(60);
+function openSheet(){
+  $("#bp-city").textContent = currentCity.name;
+  backdrop.classList.add("open");
+  if(window.gsap && !reduced){
+    gsap.fromTo(bpass,{y:40,opacity:0},{y:0,opacity:1,duration:.45,ease:"power3.out"});
+  } else { bpass.style.opacity=1; bpass.style.transform="none"; }
+}
+function closeSheet(){ backdrop.classList.remove("open"); }
+document.addEventListener("click",e=>{ if(e.target.closest(".js-tickets")) openSheet(); });
+$("#bp-close").addEventListener("click",closeSheet);
+backdrop.addEventListener("click",e=>{ if(e.target===backdrop) closeSheet(); });
+addEventListener("keydown",e=>{ if(e.key==="Escape") closeSheet(); });
+$("#bp-continue").addEventListener("click",()=>{
+  if(window.gsap && !reduced){
+    gsap.to(bpass,{y:-18,opacity:0,duration:.3,ease:"power2.in",onComplete:()=>{closeSheet();gsap.set(bpass,{clearProps:"all"});}});
+  } else closeSheet();
+});
+
+/* ============ find your passenger ============ */
+$("#pass-form").addEventListener("submit",e=>{
+  e.preventDefault();
+  const name = ($("#pass-name").value||"traveler").trim();
+  let hash=0; for(const ch of name.toLowerCase()) hash=(hash*31+ch.charCodeAt(0))>>>0;
+  const p = SAMPLE_PASSENGERS[hash % SAMPLE_PASSENGERS.length];
+  $("#pr-name").textContent=p.name; $("#pr-class").textContent=p.cls; $("#pr-age").textContent=p.age;
+  $("#pr-port").textContent=p.port; $("#pr-with").textContent=p.with_; $("#pr-story").textContent=p.story;
+  const box=$("#pass-result"); box.style.display="block";
+  if(window.gsap && !reduced) gsap.from(box,{y:24,opacity:0,duration:.6,ease:"power3.out"});
+});
+
+/* ============ scroll scenes (GSAP) ============ */
+if(window.gsap && window.ScrollTrigger && !reduced){
+  gsap.registerPlugin(ScrollTrigger);
+
+  /* hero ship drift */
+  gsap.to("#hero-ship",{x:30,duration:9,yoyo:true,repeat:-1,ease:"sine.inOut"});
+
+  /* count-up */
+  $$("[data-count]").forEach(el=>{
+    const end=+el.dataset.count;
+    ScrollTrigger.create({trigger:el,start:"top 85%",once:true,onEnter:()=>{
+      gsap.fromTo(el,{innerText:0},{innerText:end,duration:1.6,snap:{innerText:1},ease:"power2.out"});
+    }});
+  });
+
+  /* ---- scale reveal ---- */
+  const scaleTL = gsap.timeline({scrollTrigger:{trigger:"#scale-pin",start:"top top",end:"+=220%",scrub:.6,pin:true}});
+  scaleTL
+    .from("#comp-person",{opacity:0,y:16,duration:.5})
+    .from("#comp-bus",{opacity:0,y:16,duration:.5},"+=.2")
+    .from("#comp-liberty",{opacity:0,y:30,duration:.7},"+=.2")
+    .to("#ship-scale",{scale:1,duration:2.4,ease:"power2.inOut"},"+=.3")
+    .to(["#comp-person","#comp-bus","#comp-liberty"],{opacity:.18,duration:.8},"<+.8")
+    .to("#measure",{opacity:1,duration:.5},"-=.4");
+
+  /* ---- descent ---- */
+  const CLOCK_START = 23*60+40, CLOCK_END = 26*60+20; /* 11:40 PM → 2:20 AM */
+  const state = {t:0};
+  const dTL = gsap.timeline({scrollTrigger:{trigger:"#descent",start:"top top",end:"bottom bottom",scrub:.5,pin:"#descent-pin"}});
+  dTL.to("#descent-bg",{background:"linear-gradient(#0B1622,#071019)",duration:1},0)
+     .to("#descent-bg",{background:"linear-gradient(#071019,#04070C)",duration:1.5},1)
+     .to("#descent-bg",{background:"linear-gradient(#04070C,#01030a)",duration:1.5},2.5)
+     .to(state,{t:1,duration:4,ease:"none",onUpdate:()=>{
+        const mins = Math.round(CLOCK_START + (CLOCK_END-CLOCK_START)*state.t);
+        let h = Math.floor(mins/60)%24, m = mins%60;
+        const ap = h>=12?"PM":"AM"; h = h%12||12;
+        $("#clock-t").innerHTML = `${h}:${String(m).padStart(2,"0")} <small style="font-size:.5em">${ap}</small>`;
+        $("#depth-n").textContent = Math.round(12500*state.t).toLocaleString()+" ft";
+     }},0);
+
+  const lines = $$(".descent-line");
+  lines.forEach((ln,i)=>{
+    const at = i*0.95 + .15;
+    dTL.fromTo(ln,{opacity:0,y:28},{opacity:1,y:0,duration:.45},at)
+       .to(ln,{opacity:0,y:-24,duration:.4},at+.62);
+  });
+  $$(".artifact").forEach((a,i)=>{
+    const at = 1.1 + i*.5;
+    dTL.fromTo(a,{opacity:0,y:120},{opacity:innerWidth<700?.45:.9,y:-60,duration:1.2,ease:"none"},at)
+       .to(a,{opacity:0,duration:.3},at+1.1);
+  });
+  dTL.fromTo("#memorial",{opacity:0},{opacity:1,duration:.6,onStart:()=>memorialInView=true,onReverseComplete:()=>memorialInView=false},3.55)
+     .to({}, {duration:.5});
+
+  /* city cards cascade */
+  gsap.from(".city-card",{opacity:0,y:30,stagger:.08,duration:.7,ease:"power3.out",
+    scrollTrigger:{trigger:"#city-grid",start:"top 85%",once:true}});
+}else{
+  /* reduced motion / no GSAP: show everything at rest */
+  $$(".descent-line").forEach(l=>l.style.opacity=.9);
+  $("#memorial").style.opacity=1;
+  $$(".artifact").forEach(a=>a.style.opacity=.8);
+  $("#ship-scale").style.transform="translateX(-50%) scale(1)";
+  $("#measure").style.opacity=1;
+  $("#descent").style.height="auto";
+  $(".descent-pin").style.height="auto";
+  $(".descent-pin").style.minHeight="100svh";
+}
+</script>
+</body>
+</html>
