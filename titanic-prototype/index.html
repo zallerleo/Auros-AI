@@ -105,48 +105,86 @@ header.site.scrolled{background:rgba(7,16,25,.86);backdrop-filter:blur(14px);bor
 
 /* ---------- hero ---------- */
 #hero{
-  min-height:100svh;display:flex;flex-direction:column;justify-content:flex-start;
-  text-align:center;padding:96px 0 0;overflow:hidden;
+  min-height:100svh;display:flex;align-items:center;overflow:hidden;
+  padding:120px 0 4.5rem;
   background:
-    radial-gradient(1300px 560px at 50% -12%,rgba(201,169,106,.1),transparent 60%),
-    linear-gradient(#0A1522 55%,#0B1C2B 78%,#081520);
+    radial-gradient(1200px 600px at 20% -10%,rgba(201,169,106,.08),transparent 55%),
+    linear-gradient(#070F18,#0A1522 60%,#081520);
 }
-#sky{position:absolute;inset:0;pointer-events:none}
-.hero-top{position:relative;z-index:3}
-.hero-rule{display:flex;align-items:center;justify-content:center;gap:1.1rem;color:var(--gold);font-family:var(--font-mono);font-size:.62rem;letter-spacing:.42em;text-transform:uppercase}
-.hero-rule::before,.hero-rule::after{content:"";width:min(130px,16vw);height:1px;background:linear-gradient(90deg,transparent,var(--gold));opacity:.75}
-.hero-rule::after{background:linear-gradient(90deg,var(--gold),transparent)}
-#hero h1{font-size:clamp(2.5rem,6.2vw,4.7rem);margin:1.2rem auto .5rem;max-width:26ch}
-.hero-sub{max-width:54ch;margin:1.2rem auto 2.1rem;color:rgba(242,235,221,.74);font-size:clamp(.92rem,1.4vw,1.06rem)}
-.hero-ctas{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-bottom:2rem}
-.countdown{display:flex;justify-content:center;gap:0;font-family:var(--font-mono)}
-.cd-cell{min-width:clamp(62px,16vw,92px);padding:0 clamp(.4rem,2vw,1.2rem);position:relative}
+#sky{position:absolute;inset:0;pointer-events:none;opacity:.8}
+.hero-grid{
+  position:relative;z-index:3;display:grid;grid-template-columns:1.1fr .9fr;
+  gap:clamp(2rem,6vw,5.5rem);align-items:center;width:100%;
+}
+.hero-copy{text-align:left}
+.hero-rule{display:flex;align-items:center;gap:1rem;color:var(--gold);font-family:var(--font-mono);font-size:.62rem;letter-spacing:.4em;text-transform:uppercase}
+.hero-rule::after{content:"";width:min(120px,14vw);height:1px;background:linear-gradient(90deg,var(--gold),transparent);opacity:.75}
+#hero h1{font-size:clamp(2.5rem,5.4vw,4.4rem);margin:1.3rem 0 .4rem;max-width:15ch}
+.hero-sub{max-width:46ch;margin:1.1rem 0 2rem;color:rgba(242,235,221,.74);font-size:clamp(.92rem,1.3vw,1.04rem)}
+.hero-ctas{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:2.2rem}
+.countdown{display:flex;gap:0;font-family:var(--font-mono)}
+.cd-cell{min-width:clamp(60px,14vw,86px);padding:0 clamp(.4rem,1.6vw,1.1rem);position:relative}
+.cd-cell:first-child{padding-left:0}
 .cd-cell+.cd-cell::before{content:"";position:absolute;left:0;top:12%;bottom:22%;width:1px;background:var(--line-soft)}
-.cd-num{font-size:clamp(1.8rem,5vw,2.7rem);color:var(--ivory);font-variant-numeric:tabular-nums;line-height:1}
-.cd-lab{font-size:.58rem;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin-top:.55rem}
-.cd-caption{font-family:var(--font-mono);font-size:.62rem;color:rgba(242,235,221,.46);margin-top:1.1rem;letter-spacing:.1em}
+.cd-num{font-size:clamp(1.7rem,4.2vw,2.5rem);color:var(--ivory);font-variant-numeric:tabular-nums;line-height:1}
+.cd-lab{font-size:.56rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-top:.55rem}
+.cd-caption{font-family:var(--font-mono);font-size:.62rem;color:rgba(242,235,221,.44);margin-top:1rem;letter-spacing:.1em}
 
-/* ocean + ship */
-#ocean{position:relative;z-index:2;margin-top:auto;height:clamp(240px,36vh,360px)}
-#ship-wrap{position:absolute;left:50%;bottom:34%;width:min(760px,94vw);transform:translateX(-50%)}
-#ship-bob{transform-origin:50% 100%}
-#smoke{position:absolute;inset:0;pointer-events:none;overflow:visible}
-.puff{position:absolute;width:10px;height:10px;border-radius:50%;background:rgba(190,200,210,.16);filter:blur(3px)}
-.sea{position:absolute;left:-4%;right:-4%;height:120px;bottom:0}
-.sea svg{position:absolute;inset:0;width:200%;height:100%}
-#sea-back{bottom:21%;opacity:.85}
-#sea-front{bottom:-2px;height:150px}
-#moonpath{
-  position:absolute;left:50%;transform:translateX(-50%);bottom:0;width:min(420px,70vw);height:46%;
-  background:linear-gradient(transparent,rgba(232,206,148,.1) 30%,rgba(232,206,148,.05));
-  -webkit-mask-image:linear-gradient(transparent,#000 30%);mask-image:linear-gradient(transparent,#000 30%);
-  pointer-events:none;
+/* hero artifact photo */
+.hero-photo{position:relative;justify-self:center;width:min(430px,100%)}
+.hero-photo .frame{
+  position:relative;overflow:hidden;border:1px solid rgba(201,169,106,.35);
+  box-shadow:0 40px 90px rgba(0,0,0,.6),0 0 0 1px rgba(0,0,0,.5),0 0 80px rgba(201,169,106,.07);
 }
-.scroll-hint{
-  position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:5;
-  font-family:var(--font-mono);font-size:.58rem;letter-spacing:.36em;text-transform:uppercase;color:rgba(242,235,221,.5);
+.hero-photo .frame::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(7,15,24,.25),transparent 25%,transparent 70%,rgba(7,15,24,.55));
 }
-.scroll-hint::after{content:"";display:block;width:1px;height:30px;margin:9px auto 0;background:linear-gradient(var(--gold),transparent)}
+.hero-photo img{display:block;width:100%;height:auto}
+.museum-label{
+  position:absolute;left:-18px;bottom:26px;z-index:2;
+  background:var(--parchment);color:#241E12;padding:.9rem 1.1rem .8rem;
+  width:min(230px,70%);box-shadow:0 14px 34px rgba(0,0,0,.55);
+  transform:rotate(-1.2deg);
+}
+.museum-label .ml-no{font-family:var(--font-mono);font-size:.52rem;letter-spacing:.26em;color:#8A7347;text-transform:uppercase;margin-bottom:.35rem}
+.museum-label .ml-t{font-family:var(--font-display);font-weight:700;font-size:1rem;line-height:1.2}
+.museum-label .ml-d{font-family:var(--font-mono);font-size:.56rem;color:#5C4E31;margin-top:.4rem;letter-spacing:.04em;line-height:1.7}
+.hero-photo .corner{position:absolute;width:22px;height:22px;border:1px solid var(--gold);opacity:.8;z-index:2}
+.hero-photo .corner.tl{top:-7px;left:-7px;border-width:1px 0 0 1px}
+.hero-photo .corner.tr{top:-7px;right:-7px;border-width:1px 1px 0 0}
+.hero-photo .corner.bl{bottom:-7px;left:-7px;border-width:0 0 1px 1px}
+.hero-photo .corner.br{bottom:-7px;right:-7px;border-width:0 1px 1px 0}
+@media(max-width:880px){
+  .hero-grid{grid-template-columns:1fr;gap:3rem}
+  .hero-copy{text-align:center}
+  .hero-rule,.hero-ctas,.countdown{justify-content:center}
+  #hero h1{margin-inline:auto}
+  .hero-sub{margin-inline:auto}
+  .cd-cell:first-child{padding-left:clamp(.4rem,1.6vw,1.1rem)}
+  .museum-label{left:-6px}
+}
+
+/* ---------- real stories ---------- */
+#stories{padding:clamp(4.5rem,9vw,7.5rem) 0;background:linear-gradient(var(--navy-2),var(--navy))}
+.story-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.2rem;margin-top:2.6rem}
+.story-card{
+  border:1px solid var(--line-soft);padding:2rem 1.9rem 1.7rem;position:relative;
+  background:linear-gradient(170deg,rgba(201,169,106,.05),rgba(7,16,25,.35));
+}
+.story-card::before{content:"";position:absolute;top:0;left:1.9rem;right:1.9rem;height:2px;background:linear-gradient(90deg,var(--gold),transparent)}
+.story-k{font-family:var(--font-mono);font-size:.56rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem}
+.story-card h3{font-size:1.5rem;margin-bottom:.8rem}
+.story-card p{font-size:.88rem;color:rgba(242,235,221,.68);line-height:1.75}
+.story-card .fate{font-family:var(--font-mono);font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(242,235,221,.45);margin-top:1.2rem;padding-top:1rem;border-top:1px solid var(--line-soft)}
+
+/* ---------- recreation band ---------- */
+#recreation{position:relative;overflow:hidden;background:var(--navy-deep)}
+#recreation .band-img{display:block;width:100%;height:clamp(420px,78vh,720px);object-fit:cover;object-position:center 30%}
+#recreation .band-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,16,25,.75),transparent 35%,transparent 55%,rgba(7,16,25,.92))}
+#recreation .band-copy{position:absolute;left:0;right:0;bottom:clamp(2rem,6vw,4.5rem);text-align:center;padding:0 24px}
+#recreation h2{font-size:clamp(2rem,5vw,3.6rem);max-width:22ch;margin:0 auto}
+#recreation .band-sub{font-family:var(--font-mono);font-size:.64rem;letter-spacing:.26em;text-transform:uppercase;color:var(--gold-bright);margin-top:1.1rem}
 
 /* ---------- ornate section frame ---------- */
 .deco-divider{display:flex;align-items:center;gap:1.2rem;justify-content:center;padding:0;color:var(--gold);opacity:.85}
@@ -448,62 +486,33 @@ footer{padding:3.4rem 0 8rem;background:var(--navy-deep);border-top:1px solid va
 
 <section id="hero">
   <canvas id="sky" aria-hidden="true"></canvas>
-  <div class="wrap hero-top">
-    <p class="hero-rule">White Star Line · Est. 1912</p>
-    <h1 class="gild">Embark on an awe‑inspiring journey into history</h1>
-    <div class="flourish" aria-hidden="true">
-      <svg width="190" height="14" viewBox="0 0 190 14"><g stroke="#C9A96A" fill="none" stroke-width="1"><path d="M0 7 H70 M120 7 H190"/><path d="M95 1 l4.5 6 -4.5 6 -4.5-6 Z" fill="#C9A96A"/><circle cx="78" cy="7" r="1.6" fill="#C9A96A"/><circle cx="112" cy="7" r="1.6" fill="#C9A96A"/></g></svg>
-    </div>
-    <p class="hero-sub">Immerse yourself in the stories of its passengers, see hundreds of artifacts, and discover the tale of the design, creation, launch, maiden voyage, and tragedy of the historic ship.</p>
-    <div class="hero-ctas">
-      <button class="btn js-tickets" type="button">Get <span id="hero-city">Dallas</span> Tickets</button>
-      <a class="btn ghost" href="#descent-anchor">Begin the voyage ↓</a>
-    </div>
-    <div class="countdown" id="countdown" role="timer" aria-label="Countdown">
-      <div class="cd-cell"><div class="cd-num" data-cd="d">00</div><div class="cd-lab">Days</div></div>
-      <div class="cd-cell"><div class="cd-num" data-cd="h">00</div><div class="cd-lab">Hours</div></div>
-      <div class="cd-cell"><div class="cd-num" data-cd="m">00</div><div class="cd-lab">Min</div></div>
-      <div class="cd-cell"><div class="cd-num" data-cd="s">00</div><div class="cd-lab">Sec</div></div>
-    </div>
-    <p class="cd-caption" id="cd-caption">Until closing night in Dallas&thinsp;†</p>
-  </div>
-
-  <div id="ocean">
-    <div id="moonpath" aria-hidden="true"></div>
-    <div id="ship-wrap">
-      <div id="ship-bob">
-        <svg viewBox="0 0 900 190" aria-label="The RMS Titanic steaming at night">
-          <g fill="#0A1420" stroke="#C9A96A" stroke-width="1" stroke-opacity=".6">
-            <path d="M18 152 L82 128 L842 128 L890 110 L872 152 Z"/>
-            <rect x="150" y="108" width="584" height="20" rx="1.5"/>
-            <rect x="192" y="90" width="500" height="18" rx="1.5"/>
-            <rect x="242" y="74" width="400" height="16" rx="1.5"/>
-          </g>
-          <g stroke="#C9A96A" stroke-opacity=".4" stroke-width="1">
-            <line x1="120" y1="128" x2="162" y2="42"/><line x1="770" y1="128" x2="740" y2="38"/>
-            <line x1="162" y1="42" x2="298" y2="30"/><line x1="610" y1="30" x2="740" y2="38"/>
-          </g>
-          <g fill="#0A1420" stroke="#C9A96A" stroke-width="1" stroke-opacity=".75">
-            <rect x="286" y="32" width="26" height="42" rx="2"/><rect x="390" y="32" width="26" height="42" rx="2"/>
-            <rect x="494" y="32" width="26" height="42" rx="2"/><rect x="598" y="32" width="26" height="42" rx="2"/>
-          </g>
-          <g stroke="#E8CE94" stroke-width="2" stroke-opacity=".9">
-            <line x1="286" y1="34" x2="312" y2="34"/><line x1="390" y1="34" x2="416" y2="34"/>
-            <line x1="494" y1="34" x2="520" y2="34"/><line x1="598" y1="34" x2="624" y2="34"/>
-          </g>
-          <g fill="#E8CE94" class="portholes">
-            <circle cx="214" cy="118" r="1.7"/><circle cx="252" cy="118" r="1.7"/><circle cx="290" cy="118" r="1.7"/><circle cx="328" cy="118" r="1.7"/><circle cx="366" cy="118" r="1.7"/><circle cx="404" cy="118" r="1.7"/><circle cx="442" cy="118" r="1.7"/><circle cx="480" cy="118" r="1.7"/><circle cx="518" cy="118" r="1.7"/><circle cx="556" cy="118" r="1.7"/><circle cx="594" cy="118" r="1.7"/><circle cx="632" cy="118" r="1.7"/><circle cx="670" cy="118" r="1.7"/><circle cx="708" cy="118" r="1.7"/>
-            <circle cx="234" cy="99" r="1.5"/><circle cx="282" cy="99" r="1.5"/><circle cx="330" cy="99" r="1.5"/><circle cx="378" cy="99" r="1.5"/><circle cx="426" cy="99" r="1.5"/><circle cx="474" cy="99" r="1.5"/><circle cx="522" cy="99" r="1.5"/><circle cx="570" cy="99" r="1.5"/><circle cx="618" cy="99" r="1.5"/><circle cx="666" cy="99" r="1.5"/>
-            <circle cx="262" cy="82" r="1.4"/><circle cx="318" cy="82" r="1.4"/><circle cx="374" cy="82" r="1.4"/><circle cx="430" cy="82" r="1.4"/><circle cx="486" cy="82" r="1.4"/><circle cx="542" cy="82" r="1.4"/><circle cx="598" cy="82" r="1.4"/>
-          </g>
-        </svg>
-        <div id="smoke" aria-hidden="true"></div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="hero-rule">The legend · In person</p>
+      <h1 class="gild">Embark on an awe‑inspiring journey into history</h1>
+      <p class="hero-sub">Immerse yourself in the stories of its passengers, see hundreds of artifacts, and discover the tale of the design, creation, launch, maiden voyage, and tragedy of the historic ship.</p>
+      <div class="hero-ctas">
+        <button class="btn js-tickets" type="button">Get <span id="hero-city">Dallas</span> Tickets</button>
+        <a class="btn ghost" href="#descent-anchor">Begin the voyage ↓</a>
       </div>
+      <div class="countdown" id="countdown" role="timer" aria-label="Countdown">
+        <div class="cd-cell"><div class="cd-num" data-cd="d">00</div><div class="cd-lab">Days</div></div>
+        <div class="cd-cell"><div class="cd-num" data-cd="h">00</div><div class="cd-lab">Hours</div></div>
+        <div class="cd-cell"><div class="cd-num" data-cd="m">00</div><div class="cd-lab">Min</div></div>
+        <div class="cd-cell"><div class="cd-num" data-cd="s">00</div><div class="cd-lab">Sec</div></div>
+      </div>
+      <p class="cd-caption" id="cd-caption">Until closing night in Dallas&thinsp;†</p>
     </div>
-    <div class="sea" id="sea-back"><svg preserveAspectRatio="none" viewBox="0 0 1200 120"><path id="waveB" d="M0 60 Q 75 44 150 60 T 300 60 T 450 60 T 600 60 T 750 60 T 900 60 T 1050 60 T 1200 60 V120 H0 Z" fill="#0A1824"/></svg></div>
-    <div class="sea" id="sea-front"><svg preserveAspectRatio="none" viewBox="0 0 1200 150"><path id="waveF" d="M0 60 Q 60 40 120 60 T 240 60 T 360 60 T 480 60 T 600 60 T 720 60 T 840 60 T 960 60 T 1080 60 T 1200 60 V150 H0 Z" fill="#071019"/></svg></div>
+    <figure class="hero-photo" id="hero-photo">
+      <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+      <div class="frame"><img src="assets/watch.jpg" width="880" height="1168" alt="An antique brass pocket watch displayed under a single spotlight in a dark museum case" fetchpriority="high"></div>
+      <figcaption class="museum-label">
+        <p class="ml-no">Gallery IV · Case 12</p>
+        <p class="ml-t">Gentleman's pocket watch</p>
+        <p class="ml-d">Brass, c. 1910 · Preview image — replaced by the exhibition's artifact photography&thinsp;†</p>
+      </figcaption>
+    </figure>
   </div>
-  <p class="scroll-hint">Scroll to board</p>
 </section>
 
 <section id="highlights">
@@ -531,6 +540,43 @@ footer{padding:3.4rem 0 8rem;background:var(--navy-deep);border-top:1px solid va
       </div>
     </div>
     <p class="quote"><span class="dropcap">“</span>Immerse yourself in the stories of its passengers, see hundreds of artifacts, and discover the tale of the design, creation, launch, maiden voyage, and tragedy of the historic ship.<span class="dropcap">”</span></p>
+  </div>
+</section>
+
+<section id="stories">
+  <div class="wrap">
+    <p class="eyebrow">Real people · Real stories</p>
+    <h2 style="font-size:clamp(2rem,4.8vw,3.3rem);max-width:20ch">They were not characters. They were passengers.</h2>
+    <div class="story-grid">
+      <article class="story-card">
+        <p class="story-k">First class · Cabin B‑deck</p>
+        <h3>Ida &amp; Isidor Straus</h3>
+        <p>Married 41 years, the co‑owner of Macy's and his wife were offered seats in a lifeboat together. Ida refused to leave her husband: "Where you go, I go." She gave her fur coat to her maid and stayed.</p>
+        <p class="fate">Lost · April 15, 1912</p>
+      </article>
+      <article class="story-card">
+        <p class="story-k">Crew · Bandmaster</p>
+        <h3>Wallace Hartley</h3>
+        <p>As the lifeboats were loaded, Hartley and his seven musicians carried their instruments to the deck and kept playing — witnesses say until the very end — to keep the passengers calm.</p>
+        <p class="fate">Lost, with all eight musicians</p>
+      </article>
+      <article class="story-card">
+        <p class="story-k">First class · Lifeboat 6</p>
+        <h3>Margaret Brown</h3>
+        <p>"The Unsinkable Molly Brown" took an oar herself and demanded Lifeboat 6 turn back for survivors in the water — then spent the voyage aboard Carpathia organizing aid for the survivors who had lost everything.</p>
+        <p class="fate">Survived · 705 were rescued</p>
+      </article>
+    </div>
+    <p class="foot-asterisk" style="margin-top:2rem;text-align:center">Documented accounts from the historical record — inside the exhibition, you walk through hundreds more.</p>
+  </div>
+</section>
+
+<section id="recreation" aria-label="Life-size recreation of the Grand Staircase">
+  <img class="band-img" src="assets/staircase.jpg" alt="Life-size recreation of the Titanic's Grand Staircase inside the exhibition, lit by warm lamps" loading="lazy">
+  <div class="band-shade"></div>
+  <div class="band-copy">
+    <h2 class="gild">Stand where they stood</h2>
+    <p class="band-sub">Life‑size recreations · Exhibition gallery preview&thinsp;†</p>
   </div>
 </section>
 
@@ -834,7 +880,7 @@ const hasGsap = () => window.gsap && window.ScrollTrigger && !reduced;
   let stars=[], meteor=null, nextMeteor=4000;
   function size(){
     cv.width = cv.offsetWidth*devicePixelRatio; cv.height = cv.offsetHeight*devicePixelRatio;
-    stars = Array.from({length:170},()=>({
+    stars = Array.from({length:90},()=>({
       x:Math.random()*cv.width, y:Math.random()*cv.height*0.66,
       r:(Math.random()*1.1+.3)*devicePixelRatio, p:Math.random()*6.3, s:.3+Math.random()*.9
     }));
@@ -970,27 +1016,15 @@ $("#pass-form").addEventListener("submit",e=>{
   }
 });
 
-/* ============ hero motion: waves, bob, smoke ============ */
+/* ============ hero motion ============ */
 if(hasGsap()){
   gsap.registerPlugin(ScrollTrigger);
-  gsap.to("#sea-back svg",{x:"-25%",duration:14,repeat:-1,yoyo:true,ease:"sine.inOut"});
-  gsap.to("#sea-front svg",{x:"-30%",duration:9,repeat:-1,yoyo:true,ease:"sine.inOut"});
-  gsap.to("#ship-bob",{y:6,rotation:.5,duration:5,repeat:-1,yoyo:true,ease:"sine.inOut",transformOrigin:"50% 100%"});
-  gsap.to("#ship-wrap",{x:26,duration:12,repeat:-1,yoyo:true,ease:"sine.inOut"});
-  /* funnel smoke puffs (3 working funnels — the 4th was a dummy, true to history) */
-  const smoke=$("#smoke"), funnels=[33.2,44.7,56.3];
-  for(let i=0;i<15;i++){
-    const p=document.createElement("div"); p.className="puff"; smoke.appendChild(p);
-    const fx=funnels[i%3];
-    const loop=()=>{
-      gsap.fromTo(p,{left:fx+"%",top:"14%",x:0,y:0,scale:.5,opacity:.4},
-        {y:-70-Math.random()*40,x:36+Math.random()*30,scale:2.6+Math.random()*1.4,opacity:0,
-         duration:3.2+Math.random()*2,ease:"power1.out",delay:Math.random()*.6,onComplete:loop});
-    };
-    gsap.delayedCall(i*.35,loop);
-  }
-  /* porthole shimmer */
-  gsap.to(".portholes circle",{opacity:.45,duration:2.2,repeat:-1,yoyo:true,ease:"sine.inOut",stagger:{each:.12,from:"random"}});
+  gsap.from("#hero-photo",{opacity:0,y:40,duration:1.1,ease:"power3.out",delay:.15});
+  gsap.from(".museum-label",{opacity:0,y:16,rotate:2,duration:.7,ease:"power3.out",delay:.8});
+  gsap.to("#hero-photo img",{yPercent:6,ease:"none",scrollTrigger:{trigger:"#hero",start:"top top",end:"bottom top",scrub:true}});
+  gsap.to("#recreation .band-img",{yPercent:-8,ease:"none",scrollTrigger:{trigger:"#recreation",start:"top bottom",end:"bottom top",scrub:true}});
+  gsap.from(".story-card",{opacity:0,y:34,stagger:.15,duration:.8,ease:"power3.out",
+    scrollTrigger:{trigger:".story-grid",start:"top 82%",once:true}});
 }
 
 /* ============ scroll scenes ============ */
